@@ -1,78 +1,90 @@
-# Speech to Speech Chatbot Integrated with ChatGPT(Work in Progress).
+# 🎙️ Voice AI Assistant
 
-Beta version Released...
+> Experimental speech-to-speech chatbot combining speech recognition, an LLM, text-to-speech, and voice-controlled automation.
 
-This is a speech to speech chatbot integrated with OpenAI's ChatGPT API. The chatbot has been designed to handle various natural language queries and provide conversational responses. Additionally, the chatbot also supports smart home automation commands that allow you to control your connected devices with just your voice.
+## Overview
 
-This project is sill a work in progress so new features and improvements will be made
+This project is an early AI/voice-assistant prototype built around conversational interaction. A user speaks into the application, the system processes the request through an LLM, and the response is returned as speech.
 
-Getting Started
+It also explores voice commands for smart-home style automation.
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
+## Architecture
 
-Prerequisites
+```text
+Microphone
+    ↓
+Speech Recognition
+    ↓
+Natural-language Request
+    ↓
+LLM
+    ↓
+Response
+    ↓
+Text-to-Speech
+    ↓
+Audio Output
+```
 
-You will need to have an API key for OpenAI's ChatGPT API. You can sign up for one here(https://platform.openai.com/signup/).
+## Features
 
-You will also need to have the following packages installed:
+- Speech input through a microphone.
+- Conversational LLM responses.
+- Text-to-speech output.
+- Experimental smart-home command handling.
+- Flask-based application components.
 
-use pip/pip3/brew install <package-name>
+## Tech Stack
 
-open ai
+- Python
+- Flask
+- OpenAI API
+- SpeechRecognition
+- PyAudio
+- Requests
 
-Flask
+## Getting Started
 
-Requests
+### Prerequisites
 
-SpeechRecognition
+- Python 3.x
+- OpenAI API access
+- Working microphone and audio output
 
-PyAudio
-  
-and more packages are there i forgot😅
+### Install
 
-You can install these packages by running the following command in your terminal:
+```bash
+git clone https://github.com/Ajayprakashk7/Speech-to-Speech-Chatbot-Based-On-ChatGPT.git
+cd Speech-to-Speech-Chatbot-Based-On-ChatGPT
 
-pip install Flask Requests SpeechRecognition PyAudio
+pip install -r requirements.txt
+```
 
+Set your API credentials through environment variables. **Do not commit API keys to the repository.**
 
-Installing
-  
-  1. Clone the repository to your local machine using the following command:
-   
-         git clone https://github.com/Ajayprakashk7/Speech-to-Speech-Chatbot-Based-On-ChatGPT.git
-     
-  2. Navigate to the project directory:
-    
-     ProjectAi.py is the file. Run it using terminal or other Editor
-     
-     Run the following command to start the chatbot:
-     
-               python ProjectAi.py
-             
-             
-     Recommended to use VS Code
-     
- Usage.
-     
-The chatbot can handle a wide range of queries, from answering general knowledge questions to providing weather updates and everything ChatGpt can do.
+### Run
 
-Contributing
+```bash
+python ProjectAi.py
+```
 
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are greatly appreciated.
+## Project Status
 
-        1. Fork the project
-        2. Create your feature branch (git checkout -b feature/AmazingFeature).  
-        3. Commit your changes (git commit -m 'Add some AmazingFeature').
-        4. Push to the branch (git push origin feature/AmazingFeature)
-        5. Open a pull request
-   
-   
-   License
-   
-This project is licensed under the MIT License - see the LICENSE.md file for details.
+**Experimental / legacy prototype.**
 
-Acknowledgments
+The project demonstrates an early voice-AI architecture and is not intended to represent a production-grade assistant.
 
-Hat tip to anyone whose code was used
-Inspiration
-etc.
+## What I Would Improve
+
+- Streaming speech recognition and audio generation.
+- Async request handling.
+- Tool/function calling for automation.
+- Conversation memory.
+- Provider abstraction.
+- Authentication and access control.
+- Automated tests.
+- Secure configuration management.
+
+## Author
+
+**Ajay Prakash** · [Portfolio](https://ajayprakash.dev) · [GitHub](https://github.com/Ajayprakashk7)
