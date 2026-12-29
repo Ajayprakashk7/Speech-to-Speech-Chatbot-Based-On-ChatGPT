@@ -3,7 +3,7 @@ __email__ = "ajayprakashk7@gmail.com"
 __copyright__ = "Copyright (C) 2023 by Ajay Prakash"
 __license__ = "MIT License"
 __version__ = "1.0.0"
-import openai
+from openai import OpenAI
 import os
 import pyaudio
 import speech_recognition as sr
@@ -11,8 +11,6 @@ from gtts import gTTS
 from playsound import playsound
 
 # settings and keys
-openai.api_key = "<Enter-Your-API-Key>"
-model_engine = "text-davinci-002"
 language = 'en'
 
 def recognize_speech():
@@ -28,7 +26,6 @@ def recognize_speech():
         # to use another API key, use `r.recognize_google(audio, key="GOOGLE_SPEECH_RECOGNITION_API_KEY")`
         # instead of `r.recognize_google(audio)`
         # convert the audio to text
-        print("Google Speech Recognition thinks you said " + r.recognize_google(audio))
         speech = r.recognize_google(audio)
     except sr.UnknownValueError:
         print("Google Speech Recognition could not understand audio")
@@ -41,14 +38,8 @@ def recognize_speech():
 
 def chatgpt_response(prompt):
     # send the converted audio text to chatgpt
-    response = openai.Completion.create(
-        engine=model_engine,
-        prompt=prompt,
-        max_tokens=64, # Reduce the number of tokens to speed up the response time
-        n=1,
-        temperature=0.7,
-    )
-    return response
+    client = OpenAI()
+    return client.responses.create(model=os.environ["OPENAI_MODEL"], input=prompt).output_text
 
 def generate_audio_file(text):
     # convert the text response from chatgpt to an audio file 
@@ -58,23 +49,20 @@ def generate_audio_file(text):
 
 def play_audio_file():
     # play the audio file
-    os.system("mpg321 response.mp3")
-    playsound("response.mp3", block=False) # There’s an optional second argument, block, which is set to True by default. Setting it to False makes the function run asynchronously.
+    playsound("response.mp3", block=True)
 
 def main():
     developer_name = "Ajay Prakash"
     # run the program in a loop
     while True:
         prompt = recognize_speech()
-        print(f"This is the prompt being sent to OpenAI: " + prompt)
         if prompt == "":
             continue
         if "introduce yourself" in prompt.lower():
             generate_audio_file(f"Hello, I am a chatbot created by {developer_name}")
             play_audio_file()
             continue
-        responses = chatgpt_response(prompt)
-        message = responses.choices[0].text
+        message = chatgpt_response(prompt)
         print(message)
         generate_audio_file(message)
         play_audio_file()

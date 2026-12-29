@@ -88,3 +88,5 @@ The project demonstrates an early voice-AI architecture and is not intended to r
 ## Author
 
 **Ajay Prakash** · [Portfolio](https://ajayprakash.dev) · [GitHub](https://github.com/Ajayprakashk7)
+
+Use the OpenAI Python SDK with the Responses API. Set OPENAI_API_KEY and OPENAI_MODEL locally. Running the assistant contacts external providers and may incur usage charges. The tests mock the providers.
